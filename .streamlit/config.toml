@@ -1,0 +1,15 @@
+# Streamlit UI configuration.
+# Docs: https://docs.streamlit.io/develop/api-reference/configuration/config.toml
+
+[theme]
+primaryColor = "#4F8BF9"
+base = "light"
+
+[server]
+# Stop Streamlit from re-running the whole script on every file save while you
+# are still typing. Set to true if you want auto-reload during development.
+runOnSave = false
+headless = true
+
+[browser]
+gatherUsageStats = false

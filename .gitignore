@@ -1,0 +1,45 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Secrets / local config ----
+# NEVER commit your real API keys. Only .env.example is tracked.
+.env
+.env.local
+
+# ---- Local model cache (sentence-transformers / HuggingFace) ----
+# These are downloaded automatically on first run; no need to commit them.
+.cache/
+models/
+*.bin
+
+# ---- Local Chroma data ----
+# The Docker container persists vectors here (mapped from /data in the container).
+chroma-data/
+chroma_db/
+.chroma/
+
+# ---- User documents ----
+# Ignore EVERYTHING you drop in data/ so your private documents are never
+# committed by accident — regardless of file type. The two exceptions below
+# keep the bundled sample document and the folder placeholder tracked in git.
+data/*
+!data/.gitkeep
+!data/sample.md
+
+# ---- OS / editor noise ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

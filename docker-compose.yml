@@ -1,0 +1,26 @@
+# docker-compose.yml — runs the Chroma vector database as a local service.
+#
+#   Start it:    docker compose up -d
+#   Check it:    docker compose ps
+#   Logs:        docker compose logs -f chromadb
+#   Stop it:     docker compose down
+#   Wipe data:   docker compose down -v     (also deletes every indexed vector)
+#
+# ⚠️ VERSION LOCK: Chroma 1.x ties the server and the Python client to the same
+# version. The image tag below (1.5.9) MUST equal the `chromadb` version pinned
+# in requirements.txt, or the client will refuse to connect.
+
+services:
+  chromadb:
+    image: chromadb/chroma:1.5.9
+    container_name: docuchat-chromadb
+    ports:
+      # host:container — reach the database at http://localhost:8000
+      - "8000:8000"
+    volumes:
+      # Chroma 1.x persists data automatically to /data inside the container.
+      # We map that to ./chroma-data on your machine so the index survives
+      # restarts. (Do NOT use the old /chroma/chroma path — that was Chroma 0.4/0.5;
+      # mounting it on a 1.x image silently fails to persist.)
+      - ./chroma-data:/data
+    restart: unless-stopped

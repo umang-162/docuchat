@@ -1,0 +1,2 @@
+# This file keeps the empty `data/` folder in git.
+# Drop your own PDF / TXT / Markdown files in this folder, then run `python ingest.py`.
