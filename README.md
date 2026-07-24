@@ -78,7 +78,7 @@ You'll also create a **free Groq API key** (covered in step 3 below).
 ### 1. Clone the project
 
 ```bash
-git clone <your-repo-url> docuchat
+git clone https://github.com/umang-162/docuchat.git
 cd docuchat
 ```
 
